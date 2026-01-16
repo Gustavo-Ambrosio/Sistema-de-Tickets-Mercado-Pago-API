@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+
+  body {
+    @apply bg-gray-900 text-white min-h-screen;
+    background-image: linear-gradient(to bottom right, theme('colors.gray.900'), theme('colors.black'), theme('colors.blue.900/0.3')), url('/noise.svg');
+    font-family: 'var(--font-inter)', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply font-display tracking-wider uppercase bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg shadow-primary-500/20 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary-500/40;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-r from-secondary-400 to-secondary-500 hover:from-secondary-500 hover:to-secondary-600 text-black font-semibold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-outline {
+    @apply border border-primary-500/50 hover:bg-primary-500/10 text-white/90 font-semibold py-2 px-5 rounded-lg transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-gray-900/50 backdrop-blur-md rounded-xl p-6 shadow-2xl border border-primary-500/30;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/90 text-gray-900 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+  }
+
+  .label-field {
+    @apply block text-sm font-medium mb-2 text-white/90;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-400 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Animações personalizadas */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Confetti animation */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  animation: confetti-fall 5s linear infinite;
+}

@@ -1,0 +1,303 @@
+// Prisma Schema - Banco de Dados do Evento
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Modelo de Usuário/Comprador
+model User {
+  id            String    @id @default(uuid())
+  nome          String
+  cpf           String    @unique
+  dataNascimento DateTime
+  email         String    @unique
+  celular       String
+  senha         String    // Hash bcrypt
+
+  // Controle
+  emailVerificado Boolean  @default(false)
+  celularVerificado Boolean @default(false)
+  ativo         Boolean   @default(true)
+
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relações
+  ingressos     Ticket[]
+  pagamentos    Payment[]
+
+  @@map("users")
+  @@index([cpf])
+  @@index([email])
+}
+
+// Modelo de Ingresso
+model Ticket {
+  id            String    @id @default(uuid())
+  codigo        String    @unique // Código único do ingresso (6 dígitos)
+  qrcodeData    String    @unique // Hash criptografado para QR Code
+  qrcodeImage   String?   // URL ou base64 da imagem do QR Code
+
+  // Dados do Ingresso
+  lote          Int       // 1, 2 ou 3
+  valor         Float     // Valor pago
+  status        TicketStatus @default(PENDENTE)
+
+  // Validação na Portaria
+  validado      Boolean   @default(false)
+  validadoEm    DateTime?
+  validadoPor   String?   // ID do operador do PDV
+
+  // Relações
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+
+  paymentId     String?
+  payment       Payment?  @relation(fields: [paymentId], references: [id])
+
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("tickets")
+  @@index([codigo])
+  @@index([userId])
+  @@index([status])
+}
+
+// Status do Ingresso
+enum TicketStatus {
+  PENDENTE       // Aguardando pagamento
+  PAGO           // Pago e ativo
+  CANCELADO      // Cancelado/Reembolsado
+  USADO          // Já foi validado na entrada
+  BLOQUEADO      // Bloqueado por fraude
+}
+
+// Modelo de Pagamento
+model Payment {
+  id                String    @id @default(uuid())
+  mercadopagoId     String?   @unique // ID do pagamento no Mercado Pago
+
+  // Dados do Pagamento
+  valor             Float
+  metodoPagamento   String    // "pix", "credit_card", "debit_card"
+  status            PaymentStatus @default(PENDENTE)
+
+  // PIX
+  pixQrCode         String?   // QR Code PIX gerado pelo Mercado Pago
+  pixCopiaECola     String?   // Código Pix Copia e Cola
+
+  // Dados adicionais
+  metadata          Json?     // Dados extras do pagamento
+
+  // Relações
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+
+  tickets           Ticket[]
+
+  // Timestamps
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@map("payments")
+  @@index([mercadopagoId])
+  @@index([userId])
+  @@index([status])
+}
+
+// Status do Pagamento
+enum PaymentStatus {
+  PENDENTE      // Aguardando pagamento
+  APROVADO      // Pagamento confirmado
+  REJEITADO     // Pagamento rejeitado
+  CANCELADO     // Pagamento cancelado
+  REEMBOLSADO   // Pagamento reembolsado
+}
+
+// Modelo de Administrador
+model Admin {
+  id            String    @id @default(uuid())
+  nome          String
+  email         String    @unique
+  senha         String    // Hash bcrypt
+  role          AdminRole @default(OPERADOR)
+
+  ativo         Boolean   @default(true)
+
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("admins")
+}
+
+// Tipos de Admin
+enum AdminRole {
+  SUPER_ADMIN   // Acesso total
+  ADMIN         // Acesso administrativo
+  OPERADOR      // Apenas validação de ingressos (PDV)
+  GARCOM        // Acesso ao app de garçom (comandas)
+  CAIXA         // Acesso ao sistema de caixa
+}
+
+// Log de Ações (Auditoria)
+model AuditLog {
+  id            String    @id @default(uuid())
+
+  tipo          String    // "ticket_validated", "payment_approved", etc
+  descricao     String
+  userId        String?
+  adminId       String?
+  metadata      Json?
+  ipAddress     String?
+
+  createdAt     DateTime  @default(now())
+
+  @@map("audit_logs")
+  @@index([tipo])
+  @@index([createdAt])
+}
+
+// Configurações do Sistema
+model Config {
+  id            String    @id @default(uuid())
+  chave         String    @unique
+  valor         String
+  descricao     String?
+
+  updatedAt     DateTime  @updatedAt
+
+  @@map("configs")
+}
+
+// ==================== SISTEMA DE COMANDA ELETRÔNICA ====================
+
+// Produto do Cardápio
+model Product {
+  id            String          @id @default(uuid())
+  nome          String
+  descricao     String?
+  categoria     ProductCategory
+  preco         Float
+  estoque       Int?            // null = sem controle de estoque
+  imagemUrl     String?
+  ativo         Boolean         @default(true)
+  ordem         Int             @default(0) // Ordenação no cardápio
+
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  // Relações
+  itensComanda  ComandaItem[]
+
+  @@map("products")
+  @@index([categoria, ativo])
+}
+
+// Categorias de Produto
+enum ProductCategory {
+  BEBIDA_PAGA   // Drinks especiais, destilados
+  BEBIDA_LIVRE  // Cerveja, refrigerante (open bar)
+  COMIDA        // Porções, lanches
+  COMBO         // Combos promocionais
+  SOBREMESA
+}
+
+// Comanda Eletrônica
+model Comanda {
+  id            String          @id @default(uuid())
+  numero        Int             @unique // Número da ficha física
+  qrcode        String?         @unique // QR Code da comanda (opcional)
+
+  // Status e controle
+  status        ComandaStatus   @default(ABERTA)
+  valorTotal    Float           @default(0)
+
+  // Timestamps
+  abertaEm      DateTime        @default(now())
+  fechadaEm     DateTime?
+  pagaEm        DateTime?
+
+  // Operadores
+  abertaPor     String?         // ID do operador que abriu
+  fechadaPor    String?         // ID do operador que fechou
+
+  // Relações
+  itens         ComandaItem[]
+  pagamentos    ComandaPagamento[]
+
+  @@map("comandas")
+  @@index([numero])
+  @@index([status])
+}
+
+// Status da Comanda
+enum ComandaStatus {
+  ABERTA      // Pode adicionar itens
+  FECHADA     // Não aceita mais itens, aguardando pagamento
+  PAGA        // Pagamento concluído
+  CANCELADA   // Cancelada
+}
+
+// Item da Comanda
+model ComandaItem {
+  id            String    @id @default(uuid())
+  comandaId     String
+  comanda       Comanda   @relation(fields: [comandaId], references: [id], onDelete: Cascade)
+
+  productId     String
+  product       Product   @relation(fields: [productId], references: [id])
+
+  quantidade    Int
+  valorUnit     Float     // Preço no momento da venda
+  valorTotal    Float     // quantidade * valorUnit
+  observacao    String?   // "Sem gelo", "Bem gelado", etc
+
+  registradoEm  DateTime  @default(now())
+  registradoPor String?   // ID do garçom/operador
+
+  @@map("comanda_items")
+  @@index([comandaId])
+}
+
+// Pagamento da Comanda
+model ComandaPagamento {
+  id              String          @id @default(uuid())
+  comandaId       String
+  comanda         Comanda         @relation(fields: [comandaId], references: [id], onDelete: Cascade)
+
+  valor           Float
+  metodoPagamento MetodoPagamento
+
+  // Dados PIX (se aplicável)
+  pixQrCode       String?
+  pixCopiaECola   String?
+
+  // Dados Cartão (se aplicável)
+  bandeira        String?       // Visa, Master, etc
+  ultimos4        String?       // Últimos 4 dígitos
+
+  status          PaymentStatus @default(PENDENTE)
+
+  registradoEm    DateTime      @default(now())
+  registradoPor   String?       // ID do operador de caixa
+
+  @@map("comanda_pagamentos")
+  @@index([comandaId])
+}
+
+// Métodos de Pagamento da Comanda
+enum MetodoPagamento {
+  DINHEIRO
+  PIX
+  DEBITO
+  CREDITO
+}
