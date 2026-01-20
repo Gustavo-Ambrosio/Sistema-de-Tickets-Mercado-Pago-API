@@ -1,6 +1,6 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { Inter, Bebas_Neue, Audiowide } from 'next/font/google';
+import { Inter, Bebas_Neue, Teko } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 
@@ -10,8 +10,8 @@ const bebas_neue = Bebas_Neue({
   subsets: ['latin'],
   variable: '--font-display',
 });
-const audiowide = Audiowide({
-  weight: ['400'],
+const teko = Teko({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-title',
 });
@@ -24,7 +24,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${bebas_neue.variable} ${audiowide.variable}`}>
+    <html lang="pt-BR" className={`${inter.variable} ${bebas_neue.variable} ${teko.variable}`}>
       <body className="font-sans">
         <Navbar />
         <main className="pt-20">

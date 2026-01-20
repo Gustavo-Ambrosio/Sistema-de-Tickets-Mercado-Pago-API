@@ -48,7 +48,7 @@ export default function Home() {
                 {' '}apresenta
               </span>
             </div>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-title mb-4 sm:mb-6 animate-float tracking-wider">
+            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold font-title mb-4 sm:mb-6 animate-float tracking-wide">
               <span className="gradient-text text-shadow drop-shadow-2xl">
                 <Shuffle
                   text="CARNAVRAU"
