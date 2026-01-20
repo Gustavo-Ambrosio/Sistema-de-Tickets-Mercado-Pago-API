@@ -1,6 +1,6 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { Inter, Bebas_Neue } from 'next/font/google';
+import { Inter, Bebas_Neue, Audiowide } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 
@@ -10,16 +10,21 @@ const bebas_neue = Bebas_Neue({
   subsets: ['latin'],
   variable: '--font-display',
 });
+const audiowide = Audiowide({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-title',
+});
 
 export const metadata = {
   title: 'CARNAVRAU 2026 - O melhor Carnaval de Pato Branco | 46 Produções',
-  description: 'Garanta seu ingresso para o CARNAVRAU 2026! Open bar completo, DJs de primeira e som de qualidade. 14 de fevereiro em Pato Branco/PR. Uma produção 46 Produções.',
+  description: 'Garanta seu ingresso para o CARNAVRAU 2026! Open bar completo, DJs de primeira e som de qualidade. 28 de fevereiro em Pato Branco/PR. Uma produção 46 Produções.',
   keywords: 'carnavrau, carnaval, pato branco, open bar, festa, balada, ingresso, evento, 2026, 46 produções',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${bebas_neue.variable}`}>
+    <html lang="pt-BR" className={`${inter.variable} ${bebas_neue.variable} ${audiowide.variable}`}>
       <body className="font-sans">
         <Navbar />
         <main className="pt-20">

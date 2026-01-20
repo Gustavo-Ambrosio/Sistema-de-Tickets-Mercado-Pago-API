@@ -46,7 +46,7 @@ export default function Home() {
                 {' '}apresenta
               </span>
             </div>
-            <h1 className="text-6xl md:text-8xl font-bold font-display mb-6 animate-float">
+            <h1 className="text-6xl md:text-8xl font-bold font-title mb-6 animate-float tracking-wider">
               <span className="gradient-text text-shadow drop-shadow-2xl">
                 <Shuffle
                   text="CARNAVRAU"
@@ -60,6 +60,7 @@ export default function Home() {
                   triggerOnHover
                   loop={true}
                   loopDelay={5}
+                  className="font-title"
                 />
               </span>
             </h1>
@@ -72,7 +73,7 @@ export default function Home() {
             <p className="text-lg md:text-xl mb-8 text-white/90 max-w-2xl mx-auto">
               Open Bar das 19h às 22h • Mansão Maromba • Chopp Brahma • Budweiser
               <br />
-              14 de fevereiro - Um dia inteiro pra lembrar!
+              28 de fevereiro - Um dia inteiro pra lembrar!
             </p>
           </FadeIn>
 
@@ -80,7 +81,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <div className="flex items-center gap-2 text-lg backdrop-blur-sm bg-white/5 px-4 py-2 rounded-full border border-white/10">
                 <Calendar className="w-6 h-6 text-primary-400" />
-                <span>14/02 • A partir das 14h</span>
+                <span>28/02 • A partir das 14h</span>
               </div>
               <div className="flex items-center gap-2 text-lg backdrop-blur-sm bg-white/5 px-4 py-2 rounded-full border border-white/10">
                 <MapPin className="w-6 h-6 text-secondary-400" />

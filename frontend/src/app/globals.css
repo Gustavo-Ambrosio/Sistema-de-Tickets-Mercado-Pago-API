@@ -3,8 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-
-
   body {
     @apply bg-gray-900 text-white min-h-screen;
     background-image: linear-gradient(to bottom right, theme('colors.gray.900'), theme('colors.black'), theme('colors.blue.900/0.3')), url('/noise.svg');
@@ -13,6 +11,10 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Poppins', system-ui, sans-serif;
+  }
+
+  .font-title {
+    font-family: var(--font-title), system-ui, sans-serif;
   }
 }
 
