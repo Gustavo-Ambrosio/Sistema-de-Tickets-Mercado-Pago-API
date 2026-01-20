@@ -7,7 +7,7 @@ import FadeIn from '@/components/FadeIn';
 import AnimatedCard from '@/components/AnimatedCard';
 import CountUp from '@/components/CountUp';
 import GridPattern from '@/components/GridPattern';
-import Shuffle from '@/components/Shuffle';
+import GradientText from '@/components/GradientText';
 import GlitchText from '@/components/GlitchText';
 import Link from 'next/link';
 import {
@@ -49,22 +49,12 @@ export default function Home() {
               </span>
             </div>
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold font-title mb-4 sm:mb-6 animate-float tracking-wide">
-              <span className="gradient-text text-shadow drop-shadow-2xl">
-                <Shuffle
-                  text="CARNAVRAU"
-                  shuffleDirection="right"
-                  duration={0.4}
-                  shuffleTimes={2}
-                  ease="power3.out"
-                  stagger={0.05}
-                  threshold={0.1}
-                  triggerOnce={false}
-                  triggerOnHover
-                  loop={true}
-                  loopDelay={5}
-                  className="font-title"
-                />
-              </span>
+              <GradientText
+                text="CARNAVRAU"
+                colors={['#8B5CF6', '#EC4899', '#F59E0B', '#8B5CF6']}
+                animationSpeed={4}
+                hover={true}
+              />
             </h1>
           </FadeIn>
 
