@@ -7,6 +7,8 @@ import FadeIn from '@/components/FadeIn';
 import AnimatedCard from '@/components/AnimatedCard';
 import CountUp from '@/components/CountUp';
 import GridPattern from '@/components/GridPattern';
+import Shuffle from '@/components/Shuffle';
+import GlitchText from '@/components/GlitchText';
 import Link from 'next/link';
 import {
   Calendar,
@@ -38,12 +40,27 @@ export default function Home() {
           <FadeIn direction="up" duration={0.8}>
             <div className="mb-4">
               <span className="text-sm md:text-base uppercase tracking-widest text-primary-400 font-semibold">
-                46 Produções apresenta
+                <GlitchText speed={0.7} enableShadows enableOnHover={false}>
+                  46 Produções
+                </GlitchText>
+                {' '}apresenta
               </span>
             </div>
             <h1 className="text-6xl md:text-8xl font-bold font-display mb-6 animate-float">
               <span className="gradient-text text-shadow drop-shadow-2xl">
-                CARNAVRAU
+                <Shuffle
+                  text="CARNAVRAU"
+                  shuffleDirection="right"
+                  duration={0.4}
+                  shuffleTimes={2}
+                  ease="power3.out"
+                  stagger={0.05}
+                  threshold={0.1}
+                  triggerOnce={false}
+                  triggerOnHover
+                  loop={true}
+                  loopDelay={5}
+                />
               </span>
               <br />
               <span className="text-white text-shadow drop-shadow-2xl text-4xl md:text-6xl">
@@ -57,9 +74,9 @@ export default function Home() {
               O melhor Carnaval de Pato Branco 🎉
             </p>
             <p className="text-lg md:text-xl mb-8 text-white/90 max-w-2xl mx-auto">
-              Open bar completo • DJs de peso • Som de primeira
+              Open Bar das 19h às 22h • Mansão Maromba • Chopp Brahma • Budweiser
               <br />
-              14 de fevereiro - Uma noite pra lembrar
+              14 de fevereiro - Um dia inteiro pra lembrar!
             </p>
           </FadeIn>
 
@@ -67,11 +84,11 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <div className="flex items-center gap-2 text-lg backdrop-blur-sm bg-white/5 px-4 py-2 rounded-full border border-white/10">
                 <Calendar className="w-6 h-6 text-primary-400" />
-                <span>14/02 • 22h</span>
+                <span>14/02 • A partir das 14h</span>
               </div>
               <div className="flex items-center gap-2 text-lg backdrop-blur-sm bg-white/5 px-4 py-2 rounded-full border border-white/10">
                 <MapPin className="w-6 h-6 text-secondary-400" />
-                <span>Chácara Vista Alegre</span>
+                <span>Numem - Pato Branco</span>
               </div>
             </div>
           </FadeIn>
@@ -106,55 +123,55 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {/* Lote 1 */}
             <FadeIn direction="up" delay={0.1}>
-              <AnimatedCard className="card text-center" glowColor="rgba(34, 197, 94, 0.3)">
-                <div className="bg-green-500 text-white py-2 rounded-t-lg -mt-6 -mx-6 mb-4">
-                  <p className="font-bold">1º LOTE</p>
+              <AnimatedCard className="card text-center border-2 border-green-500 shadow-xl shadow-green-500/20" glowColor="rgba(34, 197, 94, 0.4)">
+                <div className="bg-green-500 text-white py-2 rounded-t-lg -mt-6 -mx-6 mb-4 flex items-center justify-center gap-2">
+                  <Zap className="w-4 h-4" />
+                  <p className="font-bold">1º LOTE - DISPONÍVEL</p>
                 </div>
-                <h3 className="text-3xl font-bold mb-2">R$ 120,00</h3>
-                <p className="text-white/70 mb-4">Melhor preço!</p>
+                <h3 className="text-3xl font-bold mb-2 text-green-400">R$ 120,00</h3>
+                <p className="text-white/70 mb-4 font-semibold">🔥 Melhor preço!</p>
                 <ul className="text-left space-y-2 mb-6">
-                  <li>✅ Open Bar completo</li>
-                  <li>✅ Entrada prioritária</li>
-                  <li>✅ 150 vagas</li>
+                  <li>✅ Open Bar (19h às 22h)</li>
+                  <li>✅ Chopp Brahma e Budweiser</li>
+                  <li>✅ 450 vagas</li>
                 </ul>
-                <button disabled className="btn-secondary w-full opacity-50 cursor-not-allowed">
-                  Esgotado
-                </button>
+                <Link href="/cadastro" className="btn-primary w-full bg-green-500 hover:bg-green-600">
+                  Comprar Agora
+                </Link>
               </AnimatedCard>
             </FadeIn>
 
             {/* Lote 2 */}
             <FadeIn direction="up" delay={0.2}>
-              <AnimatedCard className="card text-center border-2 border-primary-500 shadow-xl shadow-primary-500/20" glowColor="rgba(139, 92, 246, 0.4)">
-                <div className="bg-primary-500 text-white py-2 rounded-t-lg -mt-6 -mx-6 mb-4 flex items-center justify-center gap-2">
-                  <Zap className="w-4 h-4" />
-                  <p className="font-bold">2º LOTE - DISPONÍVEL</p>
+              <AnimatedCard className="card text-center" glowColor="rgba(139, 92, 246, 0.3)">
+                <div className="bg-primary-500/50 text-white py-2 rounded-t-lg -mt-6 -mx-6 mb-4">
+                  <p className="font-bold">2º LOTE</p>
                 </div>
-                <h3 className="text-3xl font-bold mb-2 gradient-text">R$ 140,00</h3>
-                <p className="text-white/70 mb-4 font-semibold">⭐ Mais procurado</p>
+                <h3 className="text-3xl font-bold mb-2">R$ 140,00</h3>
+                <p className="text-white/70 mb-4">Após 450 ingressos</p>
                 <ul className="text-left space-y-2 mb-6">
-                  <li>✅ Open Bar completo</li>
-                  <li>✅ Entrada prioritária</li>
-                  <li>✅ 150 vagas</li>
+                  <li>✅ Open Bar (19h às 22h)</li>
+                  <li>✅ Chopp Brahma e Budweiser</li>
+                  <li>✅ Até 600 ingressos vendidos</li>
                 </ul>
-                <Link href="/cadastro" className="btn-primary w-full">
-                  Comprar Agora
-                </Link>
+                <button disabled className="btn-secondary w-full opacity-50 cursor-not-allowed">
+                  Em Breve
+                </button>
               </AnimatedCard>
             </FadeIn>
 
             {/* Lote 3 */}
             <FadeIn direction="up" delay={0.3}>
               <AnimatedCard className="card text-center" glowColor="rgba(251, 146, 60, 0.3)">
-                <div className="bg-orange-500 text-white py-2 rounded-t-lg -mt-6 -mx-6 mb-4">
+                <div className="bg-orange-500/50 text-white py-2 rounded-t-lg -mt-6 -mx-6 mb-4">
                   <p className="font-bold">3º LOTE</p>
                 </div>
                 <h3 className="text-3xl font-bold mb-2">R$ 160,00</h3>
-                <p className="text-white/70 mb-4">Últimas vagas</p>
+                <p className="text-white/70 mb-4">Após 600 ingressos</p>
                 <ul className="text-left space-y-2 mb-6">
-                  <li>✅ Open Bar completo</li>
-                  <li>✅ Entrada até esgotar</li>
-                  <li>✅ 100 vagas</li>
+                  <li>✅ Open Bar (19h às 22h)</li>
+                  <li>✅ Chopp Brahma e Budweiser</li>
+                  <li>✅ Últimas vagas</li>
                 </ul>
                 <button disabled className="btn-secondary w-full opacity-50 cursor-not-allowed">
                   Em Breve
@@ -181,9 +198,9 @@ export default function Home() {
             <FadeIn direction="up" delay={0.2}>
               <div className="text-center">
                 <div className="text-5xl md:text-6xl font-bold gradient-text mb-2">
-                  <CountUp end={8} suffix="h" />
+                  <CountUp end={3} suffix="h" />
                 </div>
-                <p className="text-white/70 text-lg">De festa</p>
+                <p className="text-white/70 text-lg">De Open Bar</p>
               </div>
             </FadeIn>
 
@@ -225,9 +242,9 @@ export default function Home() {
             <FadeIn direction="up" delay={0.2}>
               <AnimatedCard className="card text-center" glowColor="rgba(236, 72, 153, 0.3)">
                 <Sparkles className="w-16 h-16 text-secondary-400 mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-2">Open Bar Completo</h3>
+                <h3 className="text-xl font-bold mb-2">Open Bar (19h às 22h)</h3>
                 <p className="text-white/70">
-                  Cerveja, drinks e refrigerante liberados. Sem limites durante todo o evento.
+                  Mansão Maromba, Chopp Brahma, Budweiser e água liberados. 3 horas de open bar!
                 </p>
               </AnimatedCard>
             </FadeIn>
@@ -258,7 +275,7 @@ export default function Home() {
             <h2 className="text-4xl font-bold font-display mb-4">
               Local do Evento
             </h2>
-            <p className="text-xl mb-8 text-white/80">Chácara Vista Alegre - Pato Branco/PR</p>
+            <p className="text-xl mb-8 text-white/80">Numem - Pato Branco/PR</p>
           </FadeIn>
 
           <FadeIn direction="up" delay={0.2}>
