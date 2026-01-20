@@ -62,10 +62,6 @@ export default function Home() {
                   loopDelay={5}
                 />
               </span>
-              <br />
-              <span className="text-white text-shadow drop-shadow-2xl text-4xl md:text-6xl">
-                2026
-              </span>
             </h1>
           </FadeIn>
 
