@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 
@@ -134,14 +136,25 @@ export default function ValidacaoIngressosPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-white">
-              Validação de Ingressos
-            </h1>
-            <p className="text-sm text-gray-400 mt-0.5">
-              {admin?.nome} • CARNAVRAU 2026
-            </p>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3 sm:gap-4">
+            {/* Voltar ao Painel */}
+            <Link
+              href="/sistemas/painel"
+              className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-sm"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Painel</span>
+            </Link>
+
+            <div className="border-l border-white/10 pl-3 sm:pl-4">
+              <h1 className="text-lg sm:text-2xl font-bold text-white">
+                Validação
+              </h1>
+              <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                {admin?.nome} • CARNAVRAU
+              </p>
+            </div>
           </div>
           <button
             onClick={handleLogout}
