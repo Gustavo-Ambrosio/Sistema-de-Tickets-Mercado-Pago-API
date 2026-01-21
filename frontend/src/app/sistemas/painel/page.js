@@ -49,7 +49,7 @@ export default function PainelSistemasPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
       {/* Header fixo */}
       <div className="sticky top-0 z-10 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-white">
               {admin?.nome?.split(' ')[0]}
@@ -75,7 +75,7 @@ export default function PainelSistemasPage() {
       </div>
 
       {/* Conteúdo */}
-      <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         {/* Título da seção */}
         <div className="mb-8">
           <h2 className="text-xl font-semibold text-white mb-1">

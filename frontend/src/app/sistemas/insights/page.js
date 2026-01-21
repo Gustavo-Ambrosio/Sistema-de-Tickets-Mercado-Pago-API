@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useGarcomStore } from '@/lib/store';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { exportData } from '@/lib/api';
 
@@ -104,10 +105,9 @@ export default function InsightsPage() {
 
   if (loading || !podeAcessar) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mb-4"></div>
-          <p className="text-gray-400">Carregando...</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-500/30 border-t-purple-500"></div>
         </div>
       </div>
     );
@@ -117,21 +117,23 @@ export default function InsightsPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
       {/* Header fixo */}
       <div className="sticky top-0 z-10 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/sistemas/painel">
-              <button className="p-2 hover:bg-white/5 rounded-xl transition-colors">
-                <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3 sm:gap-4">
+            {/* Voltar ao Painel */}
+            <Link
+              href="/sistemas/painel"
+              className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-sm"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Painel</span>
             </Link>
-            <div>
-              <h1 className="text-2xl font-bold text-white">
-                Insights de Vendas
+
+            <div className="border-l border-white/10 pl-3 sm:pl-4">
+              <h1 className="text-lg sm:text-2xl font-bold text-white">
+                Insights
               </h1>
-              <p className="text-sm text-gray-400 mt-0.5">
-                Relatórios e exportação de dados
+              <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                Relatórios e exportação
               </p>
             </div>
           </div>
@@ -149,7 +151,7 @@ export default function InsightsPage() {
       </div>
 
       {/* Conteúdo */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Filtros */}
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
           <h2 className="text-lg font-semibold text-white mb-4">Filtros</h2>

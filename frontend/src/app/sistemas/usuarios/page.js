@@ -5,6 +5,7 @@ import { admin } from '@/lib/api';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export default function GerenciarUsuariosPage() {
   const router = useRouter();
@@ -122,97 +123,104 @@ export default function GerenciarUsuariosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 p-8">
-      <div className="max-w-6xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-3xl font-bold font-display gradient-text">
-              Gerenciar Usuários
-            </h1>
-            <p className="text-gray-400 mt-1">
-              Garçons, Caixas e Administradores
-            </p>
-          </div>
-
-          <div className="flex gap-3">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
+      {/* Header */}
+      <div className="sticky top-0 z-10 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3 sm:gap-4">
+            {/* Voltar ao Painel */}
             <Link
-              href="/sistemas"
-              className="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+              href="/sistemas/painel"
+              className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-sm"
             >
-              ← Voltar
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Painel</span>
             </Link>
 
-            <button
-              onClick={() => {
-                setEditando(null);
-                setFormData({ nome: '', email: '', senha: '', role: 'GARCOM' });
-                setModalAberto(true);
-              }}
-              className="btn-primary"
-            >
-              + Novo Usuário
-            </button>
+            <div className="border-l border-white/10 pl-3 sm:pl-4">
+              <h1 className="text-lg sm:text-2xl font-bold text-white">
+                Usuários
+              </h1>
+              <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                Garçons, Caixas e Administradores
+              </p>
+            </div>
           </div>
+
+          <button
+            onClick={() => {
+              setEditando(null);
+              setFormData({ nome: '', email: '', senha: '', role: 'GARCOM' });
+              setModalAberto(true);
+            }}
+            className="bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white px-4 sm:px-5 py-2.5 rounded-xl font-medium transition-all active:scale-95 text-sm sm:text-base"
+          >
+            + Novo Usuário
+          </button>
         </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
 
         {/* Lista de Usuários */}
         {loading ? (
           <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
-            <p className="text-gray-400 mt-4">Carregando usuários...</p>
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-500/30 border-t-purple-500"></div>
           </div>
         ) : (
-          <div className="card p-6">
+          <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-white/10">
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-400">
+                  <tr className="border-b border-white/10 bg-white/5">
+                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-300">
                       Nome
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-400">
+                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-300 hidden sm:table-cell">
                       Email
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-400">
+                    <th className="text-left py-4 px-6 text-sm font-semibold text-gray-300">
                       Função
                     </th>
-                    <th className="text-center py-3 px-4 text-sm font-medium text-gray-400">
+                    <th className="text-center py-4 px-6 text-sm font-semibold text-gray-300">
                       Status
                     </th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-gray-400">
+                    <th className="text-right py-4 px-6 text-sm font-semibold text-gray-300">
                       Ações
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {usuarios.map((usuario) => (
-                    <tr key={usuario.id} className="border-b border-white/5 hover:bg-white/5">
-                      <td className="py-3 px-4 text-white font-medium">
-                        {usuario.nome}
+                    <tr key={usuario.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                      <td className="py-4 px-6">
+                        <div>
+                          <p className="text-white font-medium">{usuario.nome}</p>
+                          <p className="text-xs text-gray-500 sm:hidden">{usuario.email}</p>
+                        </div>
                       </td>
-                      <td className="py-3 px-4 text-gray-300">
+                      <td className="py-4 px-6 text-gray-300 hidden sm:table-cell">
                         {usuario.email}
                       </td>
-                      <td className="py-3 px-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getRoleColor(usuario.role)}`}>
+                      <td className="py-4 px-6">
+                        <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium border ${getRoleColor(usuario.role)}`}>
                           {getRoleLabel(usuario.role)}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-center">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      <td className="py-4 px-6 text-center">
+                        <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${
                           usuario.ativo
-                            ? 'bg-green-500/20 text-green-400'
-                            : 'bg-red-500/20 text-red-400'
+                            ? 'bg-green-500/10 text-green-400'
+                            : 'bg-red-500/10 text-red-400'
                         }`}>
                           {usuario.ativo ? 'Ativo' : 'Inativo'}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-4 px-6 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => handleEditar(usuario)}
-                            className="text-blue-400 hover:text-blue-300 p-2 transition-colors"
+                            className="p-2 hover:bg-white/10 rounded-lg text-blue-400 hover:text-blue-300 transition-colors"
                             title="Editar"
                           >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -222,7 +230,7 @@ export default function GerenciarUsuariosPage() {
 
                           <button
                             onClick={() => handleToggle(usuario.id)}
-                            className={`p-2 transition-colors ${
+                            className={`p-2 hover:bg-white/10 rounded-lg transition-colors ${
                               usuario.ativo
                                 ? 'text-yellow-400 hover:text-yellow-300'
                                 : 'text-green-400 hover:text-green-300'
@@ -241,9 +249,9 @@ export default function GerenciarUsuariosPage() {
               </table>
 
               {usuarios.length === 0 && (
-                <p className="text-center text-gray-400 py-8">
-                  Nenhum usuário cadastrado
-                </p>
+                <div className="text-center py-12">
+                  <p className="text-gray-400">Nenhum usuário cadastrado</p>
+                </div>
               )}
             </div>
           </div>
@@ -252,53 +260,61 @@ export default function GerenciarUsuariosPage() {
 
       {/* Modal de Criar/Editar */}
       {modalAberto && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-          <div className="card p-8 max-w-md w-full">
-            <h2 className="text-2xl font-bold text-white mb-6">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 sm:p-8 max-w-md w-full">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">
               {editando ? 'Editar Usuário' : 'Novo Usuário'}
             </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="label-field">Nome Completo</label>
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  Nome Completo
+                </label>
                 <input
                   type="text"
-                  className="input-field"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={formData.nome}
                   onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
+                  placeholder="Ex: João da Silva"
                   required
                 />
               </div>
 
               <div>
-                <label className="label-field">Email</label>
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  Email
+                </label>
                 <input
                   type="email"
-                  className="input-field"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="email@exemplo.com"
                   required
                 />
               </div>
 
               <div>
-                <label className="label-field">
-                  Senha {editando && '(deixe em branco para manter a atual)'}
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  Senha {editando && <span className="text-gray-500">(deixe em branco para manter)</span>}
                 </label>
                 <input
                   type="password"
-                  className="input-field"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={formData.senha}
                   onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
                   required={!editando}
-                  placeholder={editando ? '••••••••' : ''}
+                  placeholder={editando ? '••••••••' : 'Digite a senha'}
                 />
               </div>
 
               <div>
-                <label className="label-field">Função</label>
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  Função
+                </label>
                 <select
-                  className="input-field"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={formData.role}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                   required
@@ -312,7 +328,10 @@ export default function GerenciarUsuariosPage() {
               </div>
 
               <div className="flex gap-3 pt-4">
-                <button type="submit" className="btn-primary flex-1">
+                <button
+                  type="submit"
+                  className="flex-1 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white py-3 rounded-xl font-semibold transition-all active:scale-95"
+                >
                   {editando ? 'Atualizar' : 'Criar'}
                 </button>
                 <button
@@ -322,7 +341,7 @@ export default function GerenciarUsuariosPage() {
                     setEditando(null);
                     setFormData({ nome: '', email: '', senha: '', role: 'GARCOM' });
                   }}
-                  className="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-lg font-medium transition-colors flex-1"
+                  className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 text-white py-3 rounded-xl font-semibold transition-all active:scale-95"
                 >
                   Cancelar
                 </button>
