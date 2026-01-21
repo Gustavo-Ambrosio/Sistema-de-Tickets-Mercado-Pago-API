@@ -153,9 +153,10 @@ export default function GerenciarUsuariosPage() {
               setFormData({ nome: '', email: '', senha: '', role: 'GARCOM' });
               setModalAberto(true);
             }}
-            className="bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white px-4 sm:px-5 py-2.5 rounded-xl font-medium transition-all active:scale-95 text-sm sm:text-base"
+            className="bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium transition-all active:scale-95 text-sm"
           >
-            + Novo Usuário
+            <span className="hidden sm:inline">+ Novo Usuário</span>
+            <span className="sm:hidden">+ Novo</span>
           </button>
         </div>
       </div>
